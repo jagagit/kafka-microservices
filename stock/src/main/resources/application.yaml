@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: stock
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: stock
+      enable-auto-commit: false #manual commit
+      auto-offset-reset: earliest
+      max-poll-record: 10
+
+      #handle the Consumer crash further
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+      properties:
+        spring.json.trusted.packages: com.kafka.common.dto
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+    topic:
+      name: order-topic
+
+server:
+  port: 0

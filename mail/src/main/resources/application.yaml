@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: mail
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: mail
+
+      enable-auto-commit: false
+      max-poll-record: 10  # batch control
+      auto-offset-reset: earliest
+
+      #if deserialization issue, comsumer crash and dont process further
+      #key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      #value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+      properties:
+        spring.json.trusted.packages: com.kafka.common.dto
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+
+
+    topic:
+      name: order-topic
+
+server:
+  port: 8082
